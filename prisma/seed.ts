@@ -126,6 +126,7 @@ async function main() {
   console.log(`👤 Created ${customerRecords.length} customers.`);
 
   // Create 40 Return Requests
+  console.log(`📦 Seeding ${SEED_REQUESTS.length} return requests...`);
   let seq = 1;
   for (const def of SEED_REQUESTS) {
     const reference = `RET-2026-${String(seq).padStart(4, "0")}`;
@@ -200,6 +201,10 @@ async function main() {
           },
         });
       }
+    }
+
+    if (seq % 10 === 0 || seq === SEED_REQUESTS.length) {
+      console.log(`  ✓ Seeded ${seq}/${SEED_REQUESTS.length} (${reference} - ${def.status})`);
     }
 
     seq++;

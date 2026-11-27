@@ -7,10 +7,8 @@ export const CreateRequestSchema = z.object({
   phone: z.string().trim().optional().or(z.literal("")),
   orderId: z.string().trim().min(1, "Order ID is required"),
   itemName: z.string().trim().min(1, "Item name is required"),
-  quantity: z.coerce.number().int().min(1, "Quantity must be at least 1"),
-  reason: z.nativeEnum(ReturnReason, {
-    errorMap: () => ({ message: "Reason must be DAMAGED, WRONG_ITEM, SIZE_ISSUE, NOT_AS_DESCRIBED, or CHANGED_MIND" }),
-  }),
+  quantity: z.number().int().min(1, "Quantity must be at least 1"),
+  reason: z.nativeEnum(ReturnReason),
   description: z.string().trim().optional(),
 });
 
@@ -22,7 +20,7 @@ export const UpdateRequestSchema = z.object({
   phone: z.string().trim().optional().nullable(),
   orderId: z.string().trim().min(1, "Order ID cannot be empty").optional(),
   itemName: z.string().trim().min(1, "Item name cannot be empty").optional(),
-  quantity: z.coerce.number().int().min(1, "Quantity must be at least 1").optional(),
+  quantity: z.number().int().min(1, "Quantity must be at least 1").optional(),
   reason: z.nativeEnum(ReturnReason).optional(),
   description: z.string().trim().optional().nullable(),
 });
@@ -32,7 +30,7 @@ export type UpdateRequestInput = z.infer<typeof UpdateRequestSchema>;
 export const TransitionStatusSchema = z.object({
   targetStatus: z.nativeEnum(RequestStatus),
   resolution: z.nativeEnum(Resolution).optional().nullable(),
-  refundAmount: z.coerce.number().positive("Refund amount must be positive").optional().nullable(),
+  refundAmount: z.number().positive("Refund amount must be positive").optional().nullable(),
   decisionNote: z.string().trim().optional(),
 });
 
