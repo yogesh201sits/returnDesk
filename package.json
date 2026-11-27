@@ -10,6 +10,7 @@
     "test": "vitest run",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate deploy",
+    "postinstall": "prisma generate",
     "db:seed": "bun prisma/seed.ts"
   },
   "prisma": {

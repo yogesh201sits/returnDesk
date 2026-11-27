@@ -1,5 +1,5 @@
 import React from "react";
-import { ReturnReason } from "@prisma/client";
+import { ReturnReason } from "@/types/enums";
 
 interface ReasonBadgeProps {
   reason: ReturnReason;

@@ -18,7 +18,7 @@ import {
   Plus,
   MessageSquare,
 } from "lucide-react";
-import { RequestStatus, ReturnReason } from "@prisma/client";
+import { RequestStatus, ReturnReason } from "@/types/enums";
 
 interface ReturnRequestItem {
   id: string;

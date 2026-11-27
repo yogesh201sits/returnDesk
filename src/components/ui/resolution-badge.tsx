@@ -1,5 +1,5 @@
 import React from "react";
-import { Resolution } from "@prisma/client";
+import { Resolution } from "@/types/enums";
 
 interface ResolutionBadgeProps {
   resolution?: Resolution | null;

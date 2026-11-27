@@ -11,7 +11,7 @@ import {
   CreateRequestSchema,
   CreateRequestInput,
 } from "@/lib/validations/request.schema";
-import { ReturnReason } from "@prisma/client";
+import { ReturnReason } from "@/types/enums";
 import {
   ArrowLeft,
   User,

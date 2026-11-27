@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ReturnReason, RequestStatus, Resolution } from "@prisma/client";
+import { ReturnReason, RequestStatus, Resolution } from "@/types/enums";
 
 export const CreateRequestSchema = z.object({
   customerName: z.string().trim().min(2, "Customer name must be at least 2 characters"),

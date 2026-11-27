@@ -9,7 +9,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ReasonBadge } from "@/components/ui/reason-badge";
 import { ResolutionBadge } from "@/components/ui/resolution-badge";
-import { RequestStatus, ReturnReason, Resolution } from "@prisma/client";
+import { RequestStatus, ReturnReason, Resolution } from "@/types/enums";
 import {
   ArrowLeft,
   User,

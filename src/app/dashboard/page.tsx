@@ -17,7 +17,7 @@ import {
   RefreshCw,
   Plus,
 } from "lucide-react";
-import { RequestStatus, ReturnReason } from "@prisma/client";
+import { RequestStatus, ReturnReason } from "@/types/enums";
 
 interface DashboardStats {
   stats: {

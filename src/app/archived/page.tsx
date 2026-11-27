@@ -7,7 +7,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ReasonBadge } from "@/components/ui/reason-badge";
 import { Archive, ShieldAlert, AlertCircle, RefreshCw } from "lucide-react";
-import { RequestStatus, ReturnReason } from "@prisma/client";
+import { RequestStatus, ReturnReason } from "@/types/enums";
 
 interface ArchivedItem {
   id: string;

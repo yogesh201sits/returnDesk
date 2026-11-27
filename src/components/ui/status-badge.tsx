@@ -1,5 +1,5 @@
 import React from "react";
-import { RequestStatus } from "@prisma/client";
+import { RequestStatus } from "@/types/enums";
 
 interface StatusBadgeProps {
   status: RequestStatus;
