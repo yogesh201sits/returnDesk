@@ -13,6 +13,9 @@
 - **Deployed URL**: Live on Vercel *(Connected to Neon PostgreSQL)*
 - **Database**: Hosted on Neon PostgreSQL (Serverless Postgres with pooled and direct connection architecture)
 
+> [!NOTE]
+> **Authentication Status**: User authentication and role-based access control (RBAC) are **not implemented yet**. The application currently operates as an open internal support desk demo where all operations and notes default to an unauthenticated `"Support Agent"`.
+
 ---
 
 ## Technology Stack
@@ -244,4 +247,6 @@ The 5 business rules are enforced **on the server** across multiple layers (Post
   1. **Backend Correctness**: PostgreSQL check constraints, partial unique index, and service policy validation.
   2. **Auditability**: Separation of human notes (`RequestNote`) and system audit events (`RequestEvent`).
   3. **User Experience**: Debounced search, responsive 375px mobile cards, and clear modal dialogs for resolutions and rejections.
-- **What Was Intentionally Omitted**: Heavy external payment gateway integrations or email sending were omitted to focus 100% on bulletproof business rules, database integrity, and a premium support dashboard.
+- **What Was Intentionally Omitted**:
+  1. **Authentication & Authorization**: User authentication (e.g. login, session tokens, RBAC) is **not implemented yet**; the application currently functions as an open internal support desk demo without login gates.
+  2. **External Gateways**: Heavy external payment gateway integrations or automated customer emails were omitted to focus 100% on bulletproof business rules, database integrity, and a premium support dashboard.
