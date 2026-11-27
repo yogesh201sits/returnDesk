@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { format } from "date-fns";
-import { Menu, X, Plus, RotateCcw } from "lucide-react";
+import { Menu, X, Plus } from "lucide-react";
 import { Sidebar } from "./sidebar";
 
 interface HeaderProps {

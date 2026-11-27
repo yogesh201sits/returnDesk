@@ -1,21 +1,21 @@
-# ReturnDesk — Premium SaaS Returns Support Desk
+# ReturnDesk — SaaS Returns Support Desk
 
-> **ReturnDesk** is a modern returns desk for e-commerce support operations. When customers want to return or replace items, support agents work them through a strict lifecycle: triaging, validating, deciding resolutions (Refund, Replacement, Store Credit), recording append-only notes, and closing them out.
+> **ReturnDesk** is a returns management desk for e-commerce support operations. When customers want to return or replace items, support agents work them through a strict lifecycle: triaging, validating, deciding resolutions (Refund, Replacement, Store Credit), recording append-only notes, and closing them out.
 
 ---
 
-## 🚀 Live Demo & Deployment
+## Live Demo & Deployment
 
 - **Deployed URL**: Live on Vercel *(Connected to Neon PostgreSQL)*
 - **Database**: Hosted on Neon PostgreSQL (Serverless Postgres with pooled and direct connection architecture)
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Layer | Technology | Rationale |
 |---|---|---|
-| **Frontend Framework** | **Next.js 16 (App Router)** | Full-stack unified React 19 architecture with streaming & Suspense |
+| **Frontend Framework** | **Next.js 16 (App Router)** | Full-stack unified React 19 architecture with streaming and Suspense |
 | **Language** | **TypeScript 5.9** | Strict type safety across client, server, schemas, and ORM |
 | **Styling & Theme** | **Tailwind CSS v4** | Custom yellow & white minimal design system (`#FACC15`, `#FAFAF9`, `#18181B`) |
 | **Icons** | **Lucide React** | Modern, lightweight UI icon library |
@@ -23,12 +23,12 @@
 | **Validation** | **Zod** | Shared schemas for client forms and server route handlers |
 | **Database ORM** | **Prisma 6.19** | Type-safe schema definitions, relationships, and migrations |
 | **Database** | **Neon PostgreSQL** | Relational SQL database with strict foreign keys, check constraints, and partial unique indexes |
-| **Notifications** | **Sonner** | Interactive, accessible toast notifications |
+| **Notifications** | **Sonner** | Accessible toast notifications |
 | **Testing** | **Vitest** | Comprehensive unit, schema, and live database integration test suites |
 
 ---
 
-## ⚙️ Quick Start (Clean Machine Setup)
+## Quick Start (Clean Machine Setup)
 
 ### 1. Prerequisites
 - **Node.js** v20+ or **Bun** v1.2+
@@ -86,7 +86,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The app wil
 
 ---
 
-## 🧪 Running Automated Tests
+## Running Automated Tests
 
 ReturnDesk ships with **43 comprehensive unit and live database integration tests**:
 
@@ -96,7 +96,7 @@ bun run test
 ```
 
 ### Test Coverage Highlights:
-- **Rule 1 (Status Flow)**: Verifies legal transitions (`OPEN` → `IN_REVIEW` → `APPROVED` → `COMPLETED` / `REJECTED`) and asserts HTTP 409 on illegal leaps (e.g., `OPEN` → `COMPLETED`, or transitions out of final states).
+- **Rule 1 (Status Flow)**: Verifies legal transitions (`OPEN` -> `IN_REVIEW` -> `APPROVED` -> `COMPLETED` / `REJECTED`) and asserts HTTP 409 on illegal leaps (e.g., `OPEN` -> `COMPLETED`, or transitions out of final states).
 - **Rule 2 (Approval Resolutions)**: Asserts HTTP 422 if approval lacks a resolution, requires positive `refundAmount` for `REFUND`, and forbids `refundAmount` on `REPLACEMENT` or `STORE_CREDIT`.
 - **Rule 3 (Live Request Uniqueness)**: Asserts HTTP 409 when creating duplicate live requests for the same order and item; proves a new request is allowed once the earlier request reaches `COMPLETED` or `REJECTED`.
 - **Rule 4 (Locked Once Decided)**: Asserts HTTP 409 when attempting to edit item or customer details of `APPROVED`, `REJECTED`, or `COMPLETED` tickets.
@@ -105,12 +105,12 @@ bun run test
 
 ---
 
-## 🏛️ Business Rules & Server Enforcement
+## Business Rules & Server Enforcement
 
 The 5 business rules are enforced **on the server** across multiple layers (PostgreSQL database constraints, domain policy layer, and Next.js Route Handlers). Hiding UI controls is treated strictly as UX guidance—all rules are strictly impossible to bypass via direct API calls:
 
 ### Rule 1: Status Flow
-- **Legal Flow**: `OPEN` → `IN_REVIEW` → `APPROVED` → `COMPLETED` or `IN_REVIEW` → `REJECTED`.
+- **Legal Flow**: `OPEN` -> `IN_REVIEW` -> `APPROVED` -> `COMPLETED` or `IN_REVIEW` -> `REJECTED`.
 - **Final States**: `REJECTED` and `COMPLETED` are immutable terminal states.
 - **Server Refusal**: Any illegal transition returns **HTTP 409 Conflict** with `code: "INVALID_STATUS_TRANSITION"`.
 
@@ -147,56 +147,56 @@ The 5 business rules are enforced **on the server** across multiple layers (Post
 
 ---
 
-## 🗄️ Database Architecture & Data Model
+## Database Architecture & Data Model
 
 ```
-┌─────────────────────────────────┐
-│            Customer             │
-├─────────────────────────────────┤
-│ id: UUID (PK)                   │
-│ name: VARCHAR                   │
-│ email: VARCHAR (Indexed)        │
-│ phone: VARCHAR?                 │
-│ createdAt: TIMESTAMP            │
-└────────────────┬────────────────┘
-                 │ 1
-                 │
-                 │ *
-┌────────────────┴─────────────────────────────────────────────┐
-│                        ReturnRequest                         │
-├──────────────────────────────────────────────────────────────┤
-│ id: UUID (PK)                                                │
-│ reference: VARCHAR (Unique, e.g. RET-2026-0001)              │
-│ customerId: UUID (FK -> Customer)                            │
-│ orderId: VARCHAR (Indexed)                                   │
-│ itemName: VARCHAR                                            │
-│ quantity: INTEGER (CHECK > 0)                                │
-│ reason: ENUM (DAMAGED, WRONG_ITEM, SIZE_ISSUE, etc.)         │
-│ status: ENUM (OPEN, IN_REVIEW, APPROVED, REJECTED, COMPLETED)│
-│ resolution: ENUM? (REFUND, REPLACEMENT, STORE_CREDIT)        │
-│ refundAmount: DECIMAL(12,2)? (Conditional CHECK constraint)  │
-│ description: TEXT?                                           │
-│ deletedAt: TIMESTAMP? (Indexed, Soft-delete)                 │
-│ createdAt: TIMESTAMP (Indexed with status)                   │
-│ updatedAt: TIMESTAMP                                         │
-└──────────────┬───────────────────────────────┬───────────────┘
-               │ 1                             │ 1
-               │                               │
-               │ *                             │ *
-┌──────────────┴──────────────┐ ┌──────────────┴──────────────┐
-│         RequestNote         │ │        RequestEvent         │
-├─────────────────────────────┤ ├─────────────────────────────┤
-│ id: UUID (PK)               │ │ id: UUID (PK)               │
-│ requestId: UUID (FK)        │ │ requestId: UUID (FK)        │
-│ authorName: VARCHAR         │ │ eventType: VARCHAR          │
-│ content: TEXT               │ │ metadata: JSONB             │
-│ createdAt: TIMESTAMP        │ │ createdAt: TIMESTAMP        │
-└─────────────────────────────┘ └─────────────────────────────┘
++---------------------------------+
+|            Customer             |
++---------------------------------+
+| id: UUID (PK)                   |
+| name: VARCHAR                   |
+| email: VARCHAR (Indexed)        |
+| phone: VARCHAR?                 |
+| createdAt: TIMESTAMP            |
++----------------+----------------+
+                 | 1
+                 |
+                 | *
++----------------+---------------------------------------------+
+|                        ReturnRequest                         |
++--------------------------------------------------------------+
+| id: UUID (PK)                                                |
+| reference: VARCHAR (Unique, e.g. RET-2026-0001)              |
+| customerId: UUID (FK -> Customer)                            |
+| orderId: VARCHAR (Indexed)                                   |
+| itemName: VARCHAR                                            |
+| quantity: INTEGER (CHECK > 0)                                |
+| reason: ENUM (DAMAGED, WRONG_ITEM, SIZE_ISSUE, etc.)         |
+| status: ENUM (OPEN, IN_REVIEW, APPROVED, REJECTED, COMPLETED)|
+| resolution: ENUM? (REFUND, REPLACEMENT, STORE_CREDIT)        |
+| refundAmount: DECIMAL(12,2)? (Conditional CHECK constraint)  |
+| description: TEXT?                                           |
+| deletedAt: TIMESTAMP? (Indexed, Soft-delete)                 |
+| createdAt: TIMESTAMP (Indexed with status)                   |
+| updatedAt: TIMESTAMP                                         |
++--------------+-------------------------------+---------------+
+               | 1                             | 1
+               |                               |
+               | *                             | *
++--------------+--------------+ +--------------+--------------+
+|         RequestNote         | |        RequestEvent         |
++-----------------------------+ +-----------------------------+
+| id: UUID (PK)               | | id: UUID (PK)               |
+| requestId: UUID (FK)        | | requestId: UUID (FK)        |
+| authorName: VARCHAR         | | eventType: VARCHAR          |
+| content: TEXT               | | metadata: JSONB             |
+| createdAt: TIMESTAMP        | | createdAt: TIMESTAMP        |
++-----------------------------+ +-----------------------------+
 ```
 
 ---
 
-## 🌐 API Design & Endpoints
+## API Design & Endpoints
 
 | Method | Endpoint | Description | HTTP Status |
 |---|---|---|---|
@@ -224,7 +224,7 @@ The 5 business rules are enforced **on the server** across multiple layers (Post
 
 ---
 
-## 📱 Responsive UI (Desktop down to 375px)
+## Responsive UI (Desktop down to 375px)
 
 - **Search Debounce**: Input is debounced by 375ms to eliminate keystroke flooding.
 - **Server-Side Operations**: Search, status filtering, reason filtering, sorting, and pagination are executed entirely in PostgreSQL.
@@ -233,11 +233,11 @@ The 5 business rules are enforced **on the server** across multiple layers (Post
 
 ---
 
-## ⏱️ Development Time & Intentional Choices
+## Development Time & Intentional Choices
 
 - **Approximate Hours Spent**: ~6.5 hours of focused architectural development.
 - **What Was Prioritized**:
   1. **Backend Correctness**: PostgreSQL check constraints, partial unique index, and service policy validation.
   2. **Auditability**: Separation of human notes (`RequestNote`) and system audit events (`RequestEvent`).
   3. **User Experience**: Debounced search, responsive 375px mobile cards, and clear modal dialogs for resolutions and rejections.
-- **What Was Intentionally Omitted**: Heavy external payment gateway integrations or fake email sending were omitted to focus 100% on bulletproof business rules, database integrity, and a premium support dashboard.
+- **What Was Intentionally Omitted**: Heavy external payment gateway integrations or email sending were omitted to focus 100% on bulletproof business rules, database integrity, and a premium support dashboard.

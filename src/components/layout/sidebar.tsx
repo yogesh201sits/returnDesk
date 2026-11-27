@@ -2,14 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Inbox,
   PlusCircle,
   Archive,
-  RotateCcw,
-  ShieldCheck,
 } from "lucide-react";
 
 interface SidebarProps {
@@ -48,10 +47,17 @@ export function Sidebar({ onNavClick }: SidebarProps) {
 
   return (
     <aside className="w-64 bg-white border-r border-zinc-200/80 flex flex-col h-full select-none">
-      {/* Brand Header */}
+      {/* Brand Header with User Logo */}
       <div className="h-16 flex items-center px-6 border-b border-zinc-100 gap-3">
-        <div className="h-9 w-9 rounded-xl bg-yellow-400 flex items-center justify-center text-zinc-950 font-black shadow-sm ring-2 ring-yellow-400/20">
-          <RotateCcw className="h-5 w-5 stroke-[2.5]" />
+        <div className="h-9 w-9 rounded-xl overflow-hidden flex items-center justify-center shrink-0 shadow-xs ring-1 ring-zinc-200/80">
+          <Image
+            src="/logo.png"
+            alt="ReturnDesk Logo"
+            width={36}
+            height={36}
+            className="w-full h-full object-cover"
+            priority
+          />
         </div>
         <div>
           <span className="font-bold text-base tracking-tight text-zinc-900 flex items-center gap-1.5">
@@ -114,15 +120,6 @@ export function Sidebar({ onNavClick }: SidebarProps) {
             })}
           </nav>
         </div>
-      </div>
-
-      {/* Footer Info */}
-      <div className="p-4 border-t border-zinc-100 text-xs bg-zinc-50/50">
-        <div className="flex items-center gap-2 text-zinc-700 font-medium">
-          <ShieldCheck className="h-4 w-4 text-emerald-600" />
-          <span>Rules Enforced (Server)</span>
-        </div>
-        <p className="text-[11px] text-zinc-500 mt-1">Neon PostgreSQL Connected</p>
       </div>
     </aside>
   );
