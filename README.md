@@ -1,4 +1,8 @@
-# ReturnDesk — SaaS Returns Support Desk
+<p align="center">
+  <img src="public/logo.png" width="120" height="120" alt="ReturnDesk Logo" style="border-radius: 24px;" />
+</p>
+
+<h1 align="center">ReturnDesk — SaaS Returns Support Desk</h1>
 
 > **ReturnDesk** is a returns management desk for e-commerce support operations. When customers want to return or replace items, support agents work them through a strict lifecycle: triaging, validating, deciding resolutions (Refund, Replacement, Store Credit), recording append-only notes, and closing them out.
 

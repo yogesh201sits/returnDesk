@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Sidebar } from "./sidebar";
 import { Header } from "./header";
 
@@ -11,11 +11,39 @@ interface AppShellProps {
 }
 
 export function AppShell({ children, title, description }: AppShellProps) {
+  const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("returndesk_sidebar_collapsed");
+      if (saved !== null) {
+        setCollapsed(saved === "true");
+      }
+    } catch {
+      // LocalStorage fallback for private browsing
+    }
+  }, []);
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("returndesk_sidebar_collapsed", String(next));
+      } catch {
+        // Safe fallback
+      }
+      return next;
+    });
+  };
+
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[#FAFAF9]">
-      {/* Desktop Sidebar */}
+      {/* Desktop Collapsible Sidebar */}
       <div className="hidden md:block h-full shrink-0">
-        <Sidebar />
+        <Sidebar
+          collapsed={collapsed}
+          onToggleCollapse={toggleCollapsed}
+        />
       </div>
 
       {/* Main Content Area */}

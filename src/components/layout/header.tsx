@@ -82,7 +82,7 @@ export function Header({ title, description }: HeaderProps) {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <Sidebar onNavClick={() => setMobileMenuOpen(false)} />
+            <Sidebar onNavClick={() => setMobileMenuOpen(false)} isMobile={true} />
           </div>
         </div>
       )}
